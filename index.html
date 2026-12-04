@@ -78,7 +78,7 @@
   .games{padding:56px 24px 72px;scroll-margin-top:60px}
   .games-title{text-align:center;font-family:Fredoka,sans-serif;font-weight:600;font-size:1.6rem;margin-bottom:6px}
   .games-sub{text-align:center;color:var(--muted);margin-bottom:34px}
-  .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:18px;max-width:1100px;margin:0 auto}
+  .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:16px;max-width:1200px;margin:0 auto}
   .card{background:var(--card);border-radius:14px;padding:16px 12px 14px;display:flex;flex-direction:column;align-items:center;gap:10px;
     position:relative;transition:transform .18s,background .18s,box-shadow .18s}
   .card .logo{width:100%;aspect-ratio:1;display:grid;place-items:center}
@@ -94,6 +94,9 @@
     padding:3px 9px;border-radius:999px}
   .badge.live{background:#2fbf71;color:#fff}
   .badge.soon{background:#555;color:#ddd}
+  .badge.new{background:#ff8a1f;color:#fff;box-shadow:0 0 0 3px rgba(255,138,31,.25);animation:pulse 1.8s ease-in-out infinite}
+  @keyframes pulse{50%{box-shadow:0 0 0 7px rgba(255,138,31,0)}}
+  .card.is-new{outline:2px solid var(--orange);outline-offset:-2px}
 
   /* reveal animation when "Pick a game" is pressed */
   .grid.reveal .card{animation:pop .5s cubic-bezier(.2,1.6,.4,1) both}
@@ -102,6 +105,7 @@
   .grid.reveal .card:nth-child(4){animation-delay:.18s}
   .grid.reveal .card:nth-child(5){animation-delay:.24s}
   .grid.reveal .card:nth-child(6){animation-delay:.30s}
+  .grid.reveal .card:nth-child(7){animation-delay:.36s}
   @keyframes pop{0%{opacity:0;transform:translateY(24px) scale(.9)}100%{opacity:1;transform:none}}
 
   /* ---------------- ABOUT ---------------- */
@@ -117,7 +121,7 @@
   footer a:hover{color:#fff}
 
   /* ---------------- RESPONSIVE ---------------- */
-  @media (max-width:1100px){ .nav{gap:28px} .menu{gap:22px} .grid{grid-template-columns:repeat(3,1fr)} }
+  @media (max-width:1100px){ .nav{gap:28px} .menu{gap:22px} .grid{grid-template-columns:repeat(4,1fr)} }
   @media (max-width:860px){
     .nav{justify-content:space-between;gap:12px;padding:0 16px;height:68px}
     .brand span{font-size:1rem;letter-spacing:.22em}
@@ -204,6 +208,7 @@
    status: "live" (clickable) | "soon" (grey, not clickable)
    ===================================================================== */
 const GAMES = [
+  { name: "Bella Ma Sói",            tag: "Werewolf party game", logo: "images/bella-masoi.svg",     url: "https://bellamasoi.vercel.app/",             status: "live", isNew: true },
   { name: "Bella Poker",             tag: "Poker tournaments",  logo: "images/bella-poker.webp",    url: "https://bella-poker-tournament.vercel.app/", status: "live" },
   { name: "Bella Imposter",          tag: "Party word game",    logo: "images/bella-imposter.webp", url: "https://bella-imposter.vercel.app/",         status: "live" },
   { name: "Bella Estate",            tag: "3D board game",      logo: "images/bella-estate.webp",   url: "https://bella-estate.vercel.app/",           status: "live" },
@@ -233,11 +238,11 @@ const menu = document.getElementById("games-menu");
 GAMES.forEach(g => {
   const live = g.status === "live" && g.url;
   const card = document.createElement(live ? "a" : "div");
-  card.className = "card" + (live ? "" : " soon");
+  card.className = "card" + (live ? "" : " soon") + (g.isNew ? " is-new" : "");
   if (live){ card.href = track(g.url,"card"); card.target = "_blank"; card.rel = "noopener"; }
   else card.setAttribute("aria-disabled","true");
   card.innerHTML = `
-    <span class="badge ${live ? "live" : "soon"}">${live ? "Play" : "Coming soon"}</span>
+    <span class="badge ${g.isNew ? "new" : live ? "live" : "soon"}">${g.isNew ? "New" : live ? "Play" : "Coming soon"}</span>
     <div class="logo"><img src="${g.logo}" alt="${g.name} logo" loading="lazy"></div>
     <div class="name">${g.name}</div>
     <div class="tag">${g.tag}</div>`;
@@ -245,7 +250,7 @@ GAMES.forEach(g => {
 
   const item = document.createElement("a");
   if (live){ item.href = track(g.url,"menu"); item.target = "_blank"; item.rel = "noopener"; } else item.className = "soon";
-  item.innerHTML = `<img src="${g.logo}" alt="">${g.name}${live ? "" : " · soon"}`;
+  item.innerHTML = `<img src="${g.logo}" alt="">${g.name}${g.isNew ? " · new" : live ? "" : " · soon"}`;
   menu.appendChild(item);
 });
 

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <radialGradient id="sky" cx="50%" cy="38%" r="60%">
+      <stop offset="0" stop-color="#4b3a8f"/>
+      <stop offset="1" stop-color="#1b1440"/>
+    </radialGradient>
+    <linearGradient id="moon" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff3b0"/>
+      <stop offset="1" stop-color="#ffc94a"/>
+    </linearGradient>
+    <linearGradient id="txt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff8ea"/>
+      <stop offset="1" stop-color="#f3d9a8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- badge -->
+  <circle cx="200" cy="178" r="158" fill="url(#sky)" stroke="#ff8a1f" stroke-width="12"/>
+  <circle cx="200" cy="178" r="146" fill="none" stroke="#1b1440" stroke-width="6"/>
+
+  <!-- stars -->
+  <g fill="#fff">
+    <circle cx="96" cy="110" r="3"/><circle cx="300" cy="96" r="2.5"/><circle cx="318" cy="168" r="3"/>
+    <circle cx="80" cy="182" r="2.5"/><circle cx="130" cy="72" r="2"/><circle cx="270" cy="62" r="2"/>
+  </g>
+
+  <!-- full moon -->
+  <circle cx="200" cy="140" r="78" fill="url(#moon)"/>
+  <circle cx="176" cy="118" r="12" fill="#f5b93a" opacity=".55"/>
+  <circle cx="228" cy="160" r="9" fill="#f5b93a" opacity=".5"/>
+  <circle cx="222" cy="108" r="6" fill="#f5b93a" opacity=".5"/>
+
+  <!-- howling wolf silhouette on a hill -->
+  <path fill="#120d2b" d="
+    M60 300 Q130 238 200 246 Q280 252 340 300 Z"/>
+  <path fill="#120d2b" d="
+    M168 252
+    L172 210 L162 196 L170 186 L166 160 L176 172 L186 150 L188 176
+    L214 140 L222 146 L206 172 L214 182 L206 196 L214 222
+    L232 232 L244 252 Z"/>
+
+  <!-- title ribbon -->
+  <g font-family="Arial Black, Arial, Helvetica, sans-serif" font-weight="900" text-anchor="middle">
+    <text x="200" y="320" font-size="74" fill="url(#txt)" stroke="#1b1440" stroke-width="14" paint-order="stroke" letter-spacing="2">BELLA</text>
+    <text x="200" y="320" font-size="74" fill="none" stroke="#ff8a1f" stroke-width="3" letter-spacing="2">BELLA</text>
+    <text x="200" y="372" font-size="44" fill="#ffd23f" stroke="#1b1440" stroke-width="10" paint-order="stroke" letter-spacing="3">MA SÓI</text>
+  </g>
+</svg>
