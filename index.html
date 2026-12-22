@@ -8,213 +8,339 @@
 <meta property="og:title" content="Bella Game Studio">
 <meta property="og:description" content="Hey there! What are we playing today?">
 <meta property="og:image" content="images/hero.webp">
+<meta name="theme-color" content="#0d0f17">
 <link rel="icon" type="image/png" href="images/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --page:#000;            /* outer background, like the reference */
-    --shell:#1e1e1e;        /* centered content column */
-    --nav:#1a1a1a;
-    --card:#2c2c2c;
-    --card-hover:#383838;
-    --text:#ffffff;
-    --muted:#a9a9a9;
-    --blue:#3d7bd9;
-    --blue-dark:#2c5fae;
+    --bg:#0d0f17;
+    --bg-2:#131624;
+    --surface:#181c2c;
+    --surface-2:#20253a;
+    --line:rgba(255,255,255,.08);
+    --text:#f5f6fb;
+    --muted:#a3a9c2;
     --orange:#ff8a1f;
+    --orange-2:#ffb547;
+    --blue:#3d7bd9;
+    --blue-2:#6ea3ff;
+    --green:#2fbf71;
+    --radius:22px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{background:var(--page);color:var(--text);font-family:Nunito,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  body{background:var(--bg);color:var(--text);font-family:Nunito,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
   a{color:inherit;text-decoration:none}
   img{display:block;max-width:100%}
+  button{font:inherit}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
 
-  /* Centered column, same as the reference layout */
-  .shell{max-width:1280px;margin:0 auto;background:var(--shell);min-height:100vh;overflow:hidden}
+  /* soft colored glows behind the page */
+  body::before,body::after{content:"";position:fixed;z-index:-1;width:720px;height:720px;border-radius:50%;filter:blur(120px);opacity:.22;pointer-events:none}
+  body::before{background:var(--orange);top:-260px;left:-220px}
+  body::after{background:var(--blue);bottom:-320px;right:-240px}
 
   /* ---------------- NAV ---------------- */
-  header{background:var(--nav);position:sticky;top:0;z-index:50}
-  .nav{height:80px;display:flex;align-items:center;justify-content:center;gap:48px;padding:0 24px}
-  .brand{display:flex;align-items:center;gap:12px;flex-shrink:0}
-  .brand img{width:44px;height:48px;object-fit:contain}
-  .brand span{font-family:Fredoka,sans-serif;font-weight:600;font-size:1.25rem;letter-spacing:.32em;text-transform:uppercase;white-space:nowrap}
-  .menu{display:flex;align-items:center;gap:34px;font-family:Fredoka,sans-serif;font-weight:600;font-size:1rem}
-  .menu > a,.menu .dd > button{background:none;border:0;color:inherit;font:inherit;cursor:pointer;display:flex;align-items:center;gap:5px;padding:8px 0}
-  .menu > a:hover,.menu .dd > button:hover{color:var(--orange)}
-  .caret{width:10px;height:10px;fill:#7aa7ff}
+  header{position:fixed;top:14px;left:0;right:0;z-index:50;padding:0 16px}
+  .nav{max-width:1200px;margin:0 auto;height:64px;display:flex;align-items:center;gap:28px;padding:0 10px 0 16px;border-radius:999px;
+    background:rgba(16,19,31,.72);border:1px solid var(--line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  .brand{display:flex;align-items:center;gap:10px;flex-shrink:0;margin-right:auto}
+  .brand img{width:38px;height:42px;object-fit:contain}
+  .brand span{font-family:Fredoka,sans-serif;font-weight:600;font-size:1.02rem;letter-spacing:.24em;text-transform:uppercase;white-space:nowrap}
+  .menu{display:flex;align-items:center;gap:6px;font-family:Fredoka,sans-serif;font-weight:600;font-size:.98rem}
+  .menu > a,.menu .dd > button{background:none;border:0;color:var(--muted);cursor:pointer;display:flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;transition:color .15s,background .15s}
+  .menu > a:hover,.menu .dd > button:hover{color:var(--text);background:rgba(255,255,255,.06)}
+  .caret{width:10px;height:10px;fill:currentColor}
   .dd{position:relative}
-  .dd-panel{position:absolute;top:100%;left:50%;transform:translateX(-50%);background:#252525;border-radius:12px;padding:8px;min-width:210px;
-    box-shadow:0 12px 30px rgba(0,0,0,.5);display:none}
+  .dd-panel{position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%);background:#171b2b;border:1px solid var(--line);border-radius:16px;padding:8px;min-width:240px;
+    box-shadow:0 20px 40px rgba(0,0,0,.5);display:none}
   .dd:hover .dd-panel,.dd:focus-within .dd-panel{display:block}
-  .dd-panel a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;font-size:.95rem}
-  .dd-panel a:hover{background:#333}
-  .dd-panel img{width:28px;height:28px;object-fit:contain}
-  .dd-panel .soon{opacity:.45;filter:grayscale(1);pointer-events:none}
-  .socials{display:flex;gap:10px}
-  .socials a{width:30px;height:30px;border-radius:50%;background:#fff;display:grid;place-items:center;transition:transform .15s}
-  .socials a:hover{transform:translateY(-2px)}
-  .socials svg{width:16px;height:16px;fill:#1a1a1a}
-  .burger{display:none;background:none;border:0;cursor:pointer;padding:6px}
-  .burger svg{width:28px;height:28px;fill:#fff}
+  .dd-panel::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
+  .dd-panel a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;font-size:.95rem;color:var(--text)}
+  .dd-panel a:hover{background:rgba(255,255,255,.06)}
+  .dd-panel img{width:30px;height:30px;object-fit:contain}
+  .dd-panel small{margin-left:auto;font-family:Nunito,sans-serif;font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .dd-panel .soon{opacity:.45;pointer-events:none}
+  .dd-panel .soon img{filter:grayscale(1)}
+  .nav-cta{display:inline-flex;align-items:center;gap:8px;background:var(--orange);color:#1b1206;font-family:Fredoka,sans-serif;font-weight:600;
+    padding:11px 20px;border-radius:999px;transition:transform .15s,background .15s;white-space:nowrap}
+  .nav-cta:hover{background:var(--orange-2);transform:translateY(-1px)}
+  .socials{display:flex;gap:8px}
+  .socials a{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.08);display:grid;place-items:center;transition:background .15s}
+  .socials a:hover{background:rgba(255,255,255,.16)}
+  .socials svg{width:16px;height:16px;fill:#fff}
+  .burger{display:none;background:none;border:0;cursor:pointer;padding:8px;border-radius:50%}
+  .burger svg{width:26px;height:26px;fill:#fff}
 
-  /* ---------------- HERO (main card) ---------------- */
-  .hero{position:relative;aspect-ratio:1280/620;min-height:420px;
-    background:url("images/hero.webp") center/cover no-repeat;
-    clip-path:ellipse(120% 100% at 50% 0%)}  /* curved bottom edge */
-  .hero::before{content:"";position:absolute;inset:0;background:rgba(18,22,40,.42)}
-  .hero-inner{position:relative;height:100%;display:flex;flex-direction:column;justify-content:center;padding:0 0 4% 14%;max-width:1100px}
-  .hero h1{font-family:Fredoka,sans-serif;font-weight:600;font-size:clamp(2rem,4.6vw,3.6rem);line-height:1.12;max-width:760px;
-    text-shadow:0 3px 18px rgba(0,0,0,.45)}
-  .pill{margin-top:28px;align-self:flex-start;display:inline-flex;align-items:center;gap:10px;background:var(--blue);color:#fff;
-    font-family:Fredoka,sans-serif;font-weight:600;font-size:1.05rem;padding:13px 32px;border-radius:999px;border:0;cursor:pointer;
-    box-shadow:0 5px 0 var(--blue-dark);transition:transform .12s,box-shadow .12s,background .15s}
-  .pill:hover{background:#4a88e6;transform:translateY(-2px);box-shadow:0 7px 0 var(--blue-dark)}
-  .pill:active{transform:translateY(3px);box-shadow:0 2px 0 var(--blue-dark)}
-  .pill .dot{width:9px;height:9px;border-radius:50%;background:#9fe3ff;box-shadow:0 0 10px #9fe3ff}
+  /* ---------------- HERO ---------------- */
+  .hero{position:relative;min-height:min(760px,92vh);display:flex;align-items:flex-end;overflow:hidden;
+    border-radius:0 0 40px 40px;isolation:isolate}
+  .hero > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;z-index:-2;transform:scale(1.02)}
+  .hero::before{content:"";position:absolute;inset:0;z-index:-1;
+    background:linear-gradient(90deg,rgba(10,12,20,.88) 0%,rgba(10,12,20,.55) 42%,rgba(10,12,20,0) 72%),
+               linear-gradient(0deg,var(--bg) 0%,rgba(13,15,23,0) 38%)}
+  .hero-inner{width:100%;padding:150px 24px 76px}
+  .hero-inner .wrap{padding:0}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid var(--line);
+    backdrop-filter:blur(8px);font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+  .eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(47,191,113,.25)}
+  .hero h1{margin-top:18px;font-family:Fredoka,sans-serif;font-weight:700;font-size:clamp(2.4rem,5.6vw,4.4rem);line-height:1.04;max-width:640px;letter-spacing:-.01em;
+    text-shadow:0 4px 24px rgba(0,0,0,.4)}
+  .hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--orange),var(--orange-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p.lead{margin-top:16px;max-width:520px;font-size:1.12rem;line-height:1.6;color:#d6d9e8}
+  .actions{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;gap:10px;font-family:Fredoka,sans-serif;font-weight:600;font-size:1.05rem;padding:14px 26px;border-radius:999px;border:0;cursor:pointer;
+    transition:transform .15s,box-shadow .15s,background .15s}
+  .btn-primary{background:var(--orange);color:#1b1206;box-shadow:0 6px 0 #b85c08,0 14px 30px rgba(255,138,31,.35)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 0 #b85c08,0 18px 36px rgba(255,138,31,.45)}
+  .btn-primary:active{transform:translateY(4px);box-shadow:0 2px 0 #b85c08}
+  .btn-ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(8px)}
+  .btn-ghost:hover{background:rgba(255,255,255,.18)}
+  .btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+  .facts{margin-top:34px;display:flex;flex-wrap:wrap;gap:26px}
+  .facts div{display:flex;flex-direction:column}
+  .facts b{font-family:Fredoka,sans-serif;font-size:1.6rem;line-height:1}
+  .facts span{margin-top:4px;font-size:.82rem;color:var(--muted);font-weight:700}
+
+  /* ---------------- SECTION HEADINGS ---------------- */
+  section{scroll-margin-top:100px}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:24px}
+  .kicker{font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--orange)}
+  .sec-head h2{margin-top:6px;font-family:Fredoka,sans-serif;font-weight:600;font-size:clamp(1.6rem,3vw,2.2rem)}
+  .sec-head p{color:var(--muted);max-width:360px;text-align:right}
+
+  /* ---------------- FEATURED ---------------- */
+  .featured{padding:40px 0 20px}
+  .feature{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:28px;padding:34px;border-radius:30px;overflow:hidden;
+    background:radial-gradient(120% 120% at 0% 0%,color-mix(in srgb,var(--accent) 26%,transparent) 0%,transparent 55%),var(--surface);
+    border:1px solid var(--line);transition:transform .2s,box-shadow .2s}
+  .feature:hover{transform:translateY(-4px);box-shadow:0 24px 50px rgba(0,0,0,.45),0 0 0 1px color-mix(in srgb,var(--accent) 50%,transparent)}
+  .feature .art{aspect-ratio:1.25;border-radius:22px;display:grid;place-items:center;
+    background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 38%,transparent),transparent),rgba(255,255,255,.03)}
+  .feature .art img{width:74%;height:74%;object-fit:contain;filter:drop-shadow(0 18px 28px rgba(0,0,0,.45));transition:transform .3s}
+  .feature:hover .art img{transform:scale(1.05) rotate(-2deg)}
+  .feature .label{display:inline-flex;gap:8px;align-items:center;font-size:.74rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
+    padding:6px 12px;border-radius:999px;background:color-mix(in srgb,var(--accent) 22%,transparent);color:var(--accent)}
+  .feature h3{margin-top:14px;font-family:Fredoka,sans-serif;font-weight:700;font-size:clamp(2rem,4vw,3rem);line-height:1.05}
+  .feature .tag{margin-top:6px;color:var(--muted);font-weight:700}
+  .feature .desc{margin-top:16px;font-size:1.08rem;line-height:1.65;color:#d6d9e8;max-width:460px}
+  .feature .btn{margin-top:26px}
 
   /* ---------------- GAME CARDS ---------------- */
-  .games{padding:56px 24px 72px;scroll-margin-top:60px}
-  .games-title{text-align:center;font-family:Fredoka,sans-serif;font-weight:600;font-size:1.6rem;margin-bottom:6px}
-  .games-sub{text-align:center;color:var(--muted);margin-bottom:34px}
-  .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:16px;max-width:1200px;margin:0 auto}
-  .card{background:var(--card);border-radius:14px;padding:16px 12px 14px;display:flex;flex-direction:column;align-items:center;gap:10px;
-    position:relative;transition:transform .18s,background .18s,box-shadow .18s}
-  .card .logo{width:100%;aspect-ratio:1;display:grid;place-items:center}
-  .card .logo img{width:92%;height:92%;object-fit:contain;transition:transform .2s}
-  .card .name{font-family:Fredoka,sans-serif;font-weight:600;font-size:1.02rem;text-align:center;line-height:1.2}
-  .card .tag{font-size:.78rem;color:var(--muted);font-weight:700;text-align:center}
-  a.card:hover{background:var(--card-hover);transform:translateY(-6px);box-shadow:0 12px 24px rgba(0,0,0,.45)}
-  a.card:hover .logo img{transform:scale(1.06) rotate(-2deg)}
-  .card.soon{cursor:default}
-  .card.soon .logo img{filter:grayscale(1) brightness(.7);opacity:.55}
-  .card.soon .name{color:#8a8a8a}
-  .badge{position:absolute;top:10px;right:10px;font-size:.66rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
-    padding:3px 9px;border-radius:999px}
-  .badge.live{background:#2fbf71;color:#fff}
-  .badge.soon{background:#555;color:#ddd}
-  .badge.new{background:#ff8a1f;color:#fff;box-shadow:0 0 0 3px rgba(255,138,31,.25);animation:pulse 1.8s ease-in-out infinite}
-  @keyframes pulse{50%{box-shadow:0 0 0 7px rgba(255,138,31,0)}}
-  .card.is-new{outline:2px solid var(--orange);outline-offset:-2px}
+  .games{padding:60px 0 20px}
+  .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .card{position:relative;display:flex;flex-direction:column;border-radius:var(--radius);overflow:hidden;background:var(--surface);border:1px solid var(--line);
+    transition:transform .2s,box-shadow .2s,border-color .2s}
+  .card .art{position:relative;aspect-ratio:16/11;display:grid;place-items:center;
+    background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 34%,transparent),transparent 92%),var(--bg-2)}
+  .card .art img{width:62%;height:78%;object-fit:contain;filter:drop-shadow(0 12px 20px rgba(0,0,0,.45));transition:transform .25s}
+  .card .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .card .name{font-family:Fredoka,sans-serif;font-weight:600;font-size:1.3rem}
+  .card .tag{font-size:.84rem;color:var(--accent);font-weight:800;letter-spacing:.02em}
+  .card .desc{color:var(--muted);line-height:1.55;font-size:.95rem;flex:1}
+  .card .play{margin-top:12px;display:inline-flex;align-items:center;gap:8px;font-family:Fredoka,sans-serif;font-weight:600;color:var(--text)}
+  .card .play svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+  a.card:hover{transform:translateY(-6px);border-color:color-mix(in srgb,var(--accent) 55%,transparent);
+    box-shadow:0 22px 44px rgba(0,0,0,.45),0 0 40px color-mix(in srgb,var(--accent) 18%,transparent)}
+  a.card:hover .art img{transform:scale(1.07) rotate(-2deg)}
+  a.card:hover .play svg{transform:translateX(4px)}
+  .badge{position:absolute;top:14px;left:14px;z-index:1;font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:5px 11px;border-radius:999px;
+    background:rgba(12,14,22,.7);backdrop-filter:blur(6px);border:1px solid var(--line)}
+  .badge.live{color:#7ff0b0}
+  .badge.new{background:var(--orange);color:#1b1206;border-color:transparent;box-shadow:0 0 0 0 rgba(255,138,31,.5);animation:pulse 1.8s ease-in-out infinite}
+  @keyframes pulse{50%{box-shadow:0 0 0 8px rgba(255,138,31,0)}}
 
-  /* reveal animation when "Pick a game" is pressed */
-  .grid.reveal .card{animation:pop .5s cubic-bezier(.2,1.6,.4,1) both}
-  .grid.reveal .card:nth-child(2){animation-delay:.06s}
-  .grid.reveal .card:nth-child(3){animation-delay:.12s}
-  .grid.reveal .card:nth-child(4){animation-delay:.18s}
-  .grid.reveal .card:nth-child(5){animation-delay:.24s}
-  .grid.reveal .card:nth-child(6){animation-delay:.30s}
-  .grid.reveal .card:nth-child(7){animation-delay:.36s}
-  @keyframes pop{0%{opacity:0;transform:translateY(24px) scale(.9)}100%{opacity:1;transform:none}}
+  /* coming soon row */
+  .soon-row{margin-top:56px}
+  .soon-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .soon-card{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.03);border:1px dashed rgba(255,255,255,.14)}
+  .soon-card img{width:58px;height:58px;object-fit:contain;filter:grayscale(1) brightness(.85);opacity:.6}
+  .soon-card b{display:block;font-family:Fredoka,sans-serif;font-weight:600;font-size:1.05rem;color:#cfd3e4}
+  .soon-card span{font-size:.84rem;color:var(--muted)}
+  .soon-card small{margin-left:auto;font-size:.66rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+    padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.06);white-space:nowrap}
+
+  /* reveal animation */
+  .reveal > *{animation:pop .5s cubic-bezier(.2,1.5,.4,1) both}
+  .reveal > *:nth-child(2){animation-delay:.07s}
+  .reveal > *:nth-child(3){animation-delay:.14s}
+  .reveal > *:nth-child(4){animation-delay:.21s}
+  @keyframes pop{0%{opacity:0;transform:translateY(24px) scale(.96)}100%{opacity:1;transform:none}}
 
   /* ---------------- ABOUT ---------------- */
-  .about{display:flex;align-items:center;gap:40px;max-width:900px;margin:0 auto;padding:10px 24px 80px}
-  .about img{width:170px;flex-shrink:0}
-  .about h2{font-family:Fredoka,sans-serif;font-weight:600;font-size:1.7rem;margin-bottom:10px}
-  .about p{color:var(--muted);line-height:1.65;margin-bottom:8px}
+  .about{padding:80px 0}
+  .about-card{display:flex;align-items:center;gap:36px;padding:34px 38px;border-radius:30px;background:var(--surface);border:1px solid var(--line)}
+  .about-card img{width:150px;flex-shrink:0;filter:drop-shadow(0 14px 24px rgba(0,0,0,.4))}
+  .about-card h2{margin-top:6px;font-family:Fredoka,sans-serif;font-weight:600;font-size:clamp(1.5rem,2.6vw,2rem);margin-bottom:10px}
+  .about-card p{color:var(--muted);line-height:1.7;max-width:640px}
 
   /* ---------------- FOOTER ---------------- */
-  footer{border-top:1px solid #2c2c2c;padding:28px 24px;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;
-    color:#8a8a8a;font-size:.9rem;max-width:1100px;margin:0 auto}
+  footer{border-top:1px solid var(--line)}
+  footer .wrap{padding-top:26px;padding-bottom:30px;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;color:var(--muted);font-size:.9rem}
+  footer .brand-mini{display:flex;align-items:center;gap:10px}
+  footer .brand-mini img{width:28px;height:30px;object-fit:contain}
   footer nav{display:flex;gap:22px;flex-wrap:wrap}
   footer a:hover{color:#fff}
 
+  :focus-visible{outline:3px solid var(--blue-2);outline-offset:3px;border-radius:12px}
+
   /* ---------------- RESPONSIVE ---------------- */
-  @media (max-width:1100px){ .nav{gap:28px} .menu{gap:22px} .grid{grid-template-columns:repeat(4,1fr)} }
-  @media (max-width:860px){
-    .nav{justify-content:space-between;gap:12px;padding:0 16px;height:68px}
-    .brand span{font-size:1rem;letter-spacing:.22em}
-    .burger{display:block}
-    .socials{display:none}
-    .menu{display:none;position:absolute;top:68px;left:0;right:0;background:var(--nav);flex-direction:column;align-items:stretch;gap:0;padding:6px 0 12px}
-    .menu.open{display:flex}
-    .menu > a,.menu .dd > button{padding:12px 20px;width:100%}
-    .dd-panel{position:static;transform:none;display:block;box-shadow:none;background:transparent;padding:0 12px}
-    .hero{aspect-ratio:auto;height:460px;clip-path:ellipse(160% 100% at 50% 0%)}
-    .hero-inner{padding:0 16px 30px}
-    .games{padding:40px 16px 56px}
-    .grid{grid-template-columns:repeat(2,1fr);gap:14px}
-    .about{flex-direction:column;text-align:center;gap:18px;padding:0 16px 56px}
-    .about img{width:130px}
+  @media (max-width:980px){
+    .grid,.soon-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .feature{grid-template-columns:1fr;padding:24px}
+    .sec-head{flex-direction:column;align-items:flex-start}
+    .sec-head p{text-align:left}
   }
-  @media (prefers-reduced-motion:reduce){ .grid.reveal .card{animation:none} html{scroll-behavior:auto} }
+  @media (max-width:860px){
+    .nav{gap:10px}
+    .brand span{font-size:.86rem;letter-spacing:.18em}
+    .burger{display:block}
+    .socials,.nav-cta{display:none}
+    .menu{display:none;position:absolute;top:74px;left:16px;right:16px;background:#151929;border:1px solid var(--line);border-radius:20px;
+      flex-direction:column;align-items:stretch;gap:0;padding:8px}
+    .menu.open{display:flex}
+    .menu > a,.menu .dd > button{padding:12px 14px;width:100%;color:var(--text)}
+    .dd-panel{position:static;transform:none;display:block;box-shadow:none;background:transparent;border:0;padding:0 6px}
+    .dd-panel::before{display:none}
+    .hero{min-height:620px;border-radius:0 0 28px 28px}
+    .hero > img{object-position:62% 30%}
+    .hero::before{background:linear-gradient(0deg,var(--bg) 8%,rgba(10,12,20,.75) 55%,rgba(10,12,20,.35) 100%)}
+    .hero-inner{padding:120px 20px 44px}
+    .about-card{flex-direction:column;text-align:center;padding:28px 22px}
+    .about-card img{width:120px}
+  }
+  @media (max-width:560px){
+    .wrap{padding:0 16px}
+    .grid,.soon-grid{grid-template-columns:1fr}
+    .facts{gap:20px}
+    .feature .art{aspect-ratio:1.4}
+  }
+  @media (prefers-reduced-motion:reduce){ .reveal > *{animation:none} html{scroll-behavior:auto} .badge.new{animation:none} }
 </style>
 </head>
 <body>
-<div class="shell">
 
-  <header>
-    <div class="nav">
-      <a href="#" class="brand" aria-label="Bella Game Studio home">
-        <img src="images/studio-logo.webp" alt="">
-        <span>Bella Game Studio</span>
-      </a>
+<header>
+  <div class="nav">
+    <a href="#" class="brand" aria-label="Bella Game Studio home">
+      <img src="images/studio-logo.webp" alt="">
+      <span>Bella Game Studio</span>
+    </a>
 
-      <nav class="menu" id="menu">
-        <div class="dd">
-          <button type="button">Games <svg class="caret" viewBox="0 0 10 10"><path d="M1 3l4 4 4-4z"/></svg></button>
-          <div class="dd-panel" id="games-menu"></div>
-        </div>
-        <a href="#games">All Games</a>
-        <a href="#about">About</a>
-      </nav>
+    <nav class="menu" id="menu">
+      <div class="dd">
+        <button type="button" aria-haspopup="true">Games <svg class="caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4z"/></svg></button>
+        <div class="dd-panel" id="games-menu"></div>
+      </div>
+      <a href="#games">All Games</a>
+      <a href="#about">About</a>
+    </nav>
 
-      <div class="socials" id="socials"></div>
+    <div class="socials" id="socials"></div>
+    <a class="nav-cta" href="#games" id="nav-cta">Play now</a>
 
-      <button class="burger" id="burger" aria-label="Open menu">
-        <svg viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
-      </button>
-    </div>
-  </header>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </button>
+  </div>
+</header>
 
-  <!-- MAIN CARD -->
+<main>
+  <!-- HERO -->
   <section class="hero">
+    <img src="images/hero.webp" alt="The Bella crew hanging out and playing games together" fetchpriority="high">
     <div class="hero-inner">
-      <h1>Hey there! What are we playing today?</h1>
-      <button class="pill" id="pick-btn">Pick a game <span class="dot"></span></button>
+      <div class="wrap">
+        <span class="eyebrow"><i></i>Free to play in your browser</span>
+        <h1>Hey there! What are we <em>playing</em> today?</h1>
+        <p class="lead">Cozy little games to play with friends. Open a link, grab your crew, and start. No install, no sign-up.</p>
+        <div class="actions">
+          <button class="btn btn-primary" id="pick-btn">Pick a game
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+          </button>
+          <a class="btn btn-ghost" id="hero-featured" href="#featured">See what’s featured</a>
+        </div>
+        <div class="facts" id="facts"></div>
+      </div>
     </div>
   </section>
 
-  <!-- GAME CARDS -->
+  <!-- FEATURED -->
+  <section class="featured" id="featured">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><div class="kicker">Featured</div><h2>Start here</h2></div>
+      </div>
+      <div id="feature-slot"></div>
+    </div>
+  </section>
+
+  <!-- GAMES -->
   <section class="games" id="games">
-    <h2 class="games-title">Our Games</h2>
-    <p class="games-sub">Click and play. No install required.</p>
-    <div class="grid" id="grid"></div>
+    <div class="wrap">
+      <div class="sec-head">
+        <div><div class="kicker">Our games</div><h2>Click and play</h2></div>
+        <p>Every game runs right in the browser, on your phone or your laptop.</p>
+      </div>
+      <div class="grid" id="grid"></div>
+
+      <div class="soon-row">
+        <div class="sec-head">
+          <div><div class="kicker">In the kitchen</div><h2>Coming soon</h2></div>
+        </div>
+        <div class="soon-grid" id="soon-grid"></div>
+      </div>
+    </div>
   </section>
 
   <!-- ABOUT -->
   <section class="about" id="about">
-    <img src="images/studio-logo.webp" alt="Bella Game Studio logo" loading="lazy">
-    <div>
-      <h2>A tiny studio that makes games for fun</h2>
-      <p>Bella Game Studio is a small team crafting fun games to play with friends: poker, party games, board games and more cooking in the kitchen.</p>
+    <div class="wrap">
+      <div class="about-card">
+        <img src="images/studio-logo.webp" alt="Bella Game Studio logo" loading="lazy">
+        <div>
+          <div class="kicker">About us</div>
+          <h2>A tiny studio that makes games for fun</h2>
+          <p>Bella Game Studio is a small team crafting fun games to play with friends: poker, party games, board games and more cooking in the kitchen.</p>
+        </div>
+      </div>
     </div>
   </section>
+</main>
 
-  <footer>
-    <span>© <span id="year"></span> Bella Game Studio</span>
+<footer>
+  <div class="wrap">
+    <span class="brand-mini"><img src="images/studio-logo.webp" alt="">© <span id="year"></span> Bella Game Studio</span>
     <nav>
       <a href="#">Support</a>
       <a href="#">Terms of Service</a>
       <a href="#">Privacy Policy</a>
     </nav>
-  </footer>
-</div>
+  </div>
+</footer>
 
 <script>
 /* =====================================================================
    EDIT HERE to add / change games and social links
-   status: "live" (clickable) | "soon" (grey, not clickable)
+   status: "live" (clickable) | "soon" (shown in Coming soon)
+   The first live game is shown big in the Featured section.
+   accent: the glow color of the game's card
    ===================================================================== */
 const GAMES = [
-  { name: "Bella Ma Sói",            tag: "Werewolf party game", logo: "images/bella-masoi.svg",     url: "https://bellamasoi.vercel.app/",             status: "live", isNew: true },
-  { name: "Bella Poker",             tag: "Poker tournaments",  logo: "images/bella-poker.webp",    url: "https://bella-poker-tournament.vercel.app/", status: "live" },
-  { name: "Bella Imposter",          tag: "Party word game",    logo: "images/bella-imposter.webp", url: "https://bella-imposter.vercel.app/",         status: "live" },
-  { name: "Bella Estate",            tag: "3D board game",      logo: "images/bella-estate.webp",   url: "https://bella-estate.vercel.app/",           status: "live" },
-  { name: "Bella Uno",               tag: "Card game",          logo: "images/bella-uno.webp",      url: "",                                           status: "soon" },
-  { name: "Bella 2hand Marketplace", tag: "Second-hand market", logo: "images/bella-2hand.webp",    url: "",                                           status: "soon" },
-  { name: "Bella AI Film",           tag: "AI films",           logo: "images/bella-film-ai.webp",  url: "",                                           status: "soon" }
+  { name: "Bella Monopoly",          tag: "3D board game",       logo: "images/bella-estate.webp",   url: "https://bella-estate.vercel.app/",           status: "live", accent: "#ffb547",
+    desc: "Roll the dice, buy up the board and outsmart your friends in a 3D board game you can play right in the browser." },
+  { name: "Bella Ma Sói",            tag: "Werewolf party game", logo: "images/bella-masoi.svg",     url: "https://bellamasoi.vercel.app/",             status: "live", accent: "#a78bfa", isNew: true,
+    desc: "The classic werewolf party game for a group in the same room, each player on their own phone." },
+  { name: "Bella Poker",             tag: "Poker tournaments",   logo: "images/bella-poker.webp",    url: "https://bella-poker-tournament.vercel.app/", status: "live", accent: "#34d399",
+    desc: "Host a poker tournament night with your crew and keep the whole game on one screen." },
+  { name: "Bella Imposter",          tag: "Party word game",     logo: "images/bella-imposter.webp", url: "https://bella-imposter.vercel.app/",         status: "live", accent: "#ff8a1f",
+    desc: "Everyone gets a word, but one of you got a different one. Describe it, argue it out and vote out the imposter." },
+  { name: "Bella Uno",               tag: "Card game",           logo: "images/bella-uno.webp",      url: "",                                           status: "soon" },
+  { name: "Bella 2hand Marketplace", tag: "Second-hand market",  logo: "images/bella-2hand.webp",    url: "",                                           status: "soon" },
+  { name: "Bella AI Film",           tag: "AI films",            logo: "images/bella-film-ai.webp",  url: "",                                           status: "soon" }
 ];
 
 // Leave url empty to hide an icon; fill it in later to show it
@@ -231,31 +357,83 @@ function track(url, slot){
   try{ const u = new URL(url); u.searchParams.set("utm_source","bellagames_hub"); u.searchParams.set("utm_medium",slot); return u.toString(); }
   catch(e){ return url; }
 }
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
+const live = GAMES.filter(g => g.status === "live" && g.url);
+const soon = GAMES.filter(g => !(g.status === "live" && g.url));
+const [featured, ...rest] = live;
+
+// Featured game
+if (featured){
+  const f = document.createElement("a");
+  f.className = "feature"; f.href = track(featured.url,"featured"); f.target = "_blank"; f.rel = "noopener";
+  f.style.setProperty("--accent", featured.accent || "#ff8a1f");
+  f.innerHTML = `
+    <div class="art"><img src="${esc(featured.logo)}" alt="${esc(featured.name)} logo"></div>
+    <div>
+      <span class="label">Featured game</span>
+      <h3>${esc(featured.name)}</h3>
+      <div class="tag">${esc(featured.tag)}</div>
+      <p class="desc">${esc(featured.desc || "")}</p>
+      <span class="btn btn-primary">Play ${esc(featured.name)} ${arrow}</span>
+    </div>`;
+  document.getElementById("feature-slot").appendChild(f);
+}
+
+// Other live games
 const grid = document.getElementById("grid");
-const menu = document.getElementById("games-menu");
-
-GAMES.forEach(g => {
-  const live = g.status === "live" && g.url;
-  const card = document.createElement(live ? "a" : "div");
-  card.className = "card" + (live ? "" : " soon") + (g.isNew ? " is-new" : "");
-  if (live){ card.href = track(g.url,"card"); card.target = "_blank"; card.rel = "noopener"; }
-  else card.setAttribute("aria-disabled","true");
+rest.forEach(g => {
+  const card = document.createElement("a");
+  card.className = "card"; card.href = track(g.url,"card"); card.target = "_blank"; card.rel = "noopener";
+  card.style.setProperty("--accent", g.accent || "#ff8a1f");
   card.innerHTML = `
-    <span class="badge ${g.isNew ? "new" : live ? "live" : "soon"}">${g.isNew ? "New" : live ? "Play" : "Coming soon"}</span>
-    <div class="logo"><img src="${g.logo}" alt="${g.name} logo" loading="lazy"></div>
-    <div class="name">${g.name}</div>
-    <div class="tag">${g.tag}</div>`;
+    <span class="badge ${g.isNew ? "new" : "live"}">${g.isNew ? "New" : "Play"}</span>
+    <div class="art"><img src="${esc(g.logo)}" alt="${esc(g.name)} logo" loading="lazy"></div>
+    <div class="body">
+      <div class="name">${esc(g.name)}</div>
+      <div class="tag">${esc(g.tag)}</div>
+      <p class="desc">${esc(g.desc || "")}</p>
+      <span class="play">Play now ${arrow}</span>
+    </div>`;
   grid.appendChild(card);
+});
 
+// Coming soon
+const soonGrid = document.getElementById("soon-grid");
+soon.forEach(g => {
+  const c = document.createElement("div");
+  c.className = "soon-card"; c.setAttribute("aria-disabled","true");
+  c.innerHTML = `<img src="${esc(g.logo)}" alt="" loading="lazy"><div><b>${esc(g.name)}</b><span>${esc(g.tag)}</span></div><small>Soon</small>`;
+  soonGrid.appendChild(c);
+});
+if (!soon.length) document.querySelector(".soon-row").remove();
+
+// Games dropdown
+const menu = document.getElementById("games-menu");
+[...live, ...soon].forEach(g => {
+  const isLive = live.includes(g);
   const item = document.createElement("a");
-  if (live){ item.href = track(g.url,"menu"); item.target = "_blank"; item.rel = "noopener"; } else item.className = "soon";
-  item.innerHTML = `<img src="${g.logo}" alt="">${g.name}${g.isNew ? " · new" : live ? "" : " · soon"}`;
+  if (isLive){ item.href = track(g.url,"menu"); item.target = "_blank"; item.rel = "noopener"; } else item.className = "soon";
+  item.innerHTML = `<img src="${esc(g.logo)}" alt="">${esc(g.name)}${g.isNew ? "<small>New</small>" : isLive ? "" : "<small>Soon</small>"}`;
   menu.appendChild(item);
 });
 
+// Facts under the hero, counted from the list above
+document.getElementById("facts").innerHTML = [
+  [live.length, live.length === 1 ? "game to play now" : "games to play now"],
+  ["0", "installs needed"],
+  [soon.length, "more coming soon"]
+].map(([n, t]) => `<div><b>${n}</b><span>${t}</span></div>`).join("");
+
+if (featured){
+  const cta = document.getElementById("nav-cta");
+  cta.textContent = "Play " + featured.name.replace(/^Bella\s+/, "");
+  cta.href = track(featured.url,"nav"); cta.target = "_blank"; cta.rel = "noopener";
+}
+
 document.getElementById("socials").innerHTML = SOCIALS.filter(s => s.url).map(s =>
-  `<a href="${s.url}" aria-label="${s.name}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24">${s.icon}</svg></a>`).join("");
+  `<a href="${esc(s.url)}" aria-label="${esc(s.name)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24">${s.icon}</svg></a>`).join("");
 document.getElementById("year").textContent = new Date().getFullYear();
 
 // "Pick a game": scroll to the cards and pop them in
@@ -265,9 +443,9 @@ document.getElementById("pick-btn").addEventListener("click", () => {
 });
 
 // Mobile menu
-const navMenu = document.getElementById("menu");
-document.getElementById("burger").addEventListener("click", () => navMenu.classList.toggle("open"));
-navMenu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => navMenu.classList.remove("open")));
+const navMenu = document.getElementById("menu"), burger = document.getElementById("burger");
+burger.addEventListener("click", () => { const o = navMenu.classList.toggle("open"); burger.setAttribute("aria-expanded", o); });
+navMenu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => { navMenu.classList.remove("open"); burger.setAttribute("aria-expanded", false); }));
 </script>
 </body>
 </html>
